@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待辦清單</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="panel" aria-label="任務管理與篩選">
+      <header class="header">
+        <div>
+          <h1 class="title">待辦清單</h1>
+          <p class="subtitle">將任務拖曳橫跨 To-do、process 與 done 管理進度</p>
+        </div>
+        <span class="pending-badge" id="pending-count" aria-live="polite">0 項未完成</span>
+      </header>
+
+      <form class="task-form" id="task-form" novalidate>
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="新增待辦任務..."
+          autocomplete="off"
+          aria-label="任務內容"
+          required
+        />
+        <div class="meta-row">
+          <input
+            type="text"
+            id="assignee-input"
+            class="assignee-input"
+            placeholder="負責人（選填）"
+            autocomplete="off"
+            aria-label="負責人"
+          />
+
+          <div class="segmented-toggle priority-toggle" role="radiogroup" aria-label="優先程度">
+            <input type="radio" id="prio-high" name="priority" value="high" />
+            <label for="prio-high" class="toggle-option option-high">High</label>
+
+            <input type="radio" id="prio-medium" name="priority" value="medium" checked />
+            <label for="prio-medium" class="toggle-option option-medium">Medium</label>
+
+            <input type="radio" id="prio-low" name="priority" value="low" />
+            <label for="prio-low" class="toggle-option option-low">Low</label>
+          </div>
+
+          <div class="segmented-toggle category-toggle" role="radiogroup" aria-label="任務分類">
+            <input type="radio" id="cat-work" name="category" value="work" checked />
+            <label for="cat-work" class="toggle-option">工作</label>
+
+            <input type="radio" id="cat-life" name="category" value="life" />
+            <label for="cat-life" class="toggle-option">生活</label>
+          </div>
+
+          <button type="submit" class="add-btn">+ 新增</button>
+        </div>
+      </form>
+
+      <nav class="filter-bar" aria-label="分類篩選">
+        <button type="button" class="filter-tab is-active" data-filter="all">
+          全部 <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="work">
+          工作 <span class="tab-count" id="count-work">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="life">
+          生活 <span class="tab-count" id="count-life">0</span>
+        </button>
+      </nav>
+    </section>
+
+    <section class="board" aria-label="任務看板">
+      <div class="board-column" data-status="todo">
+        <header class="column-header">
+          <div class="column-title-group">
+            <span class="status-dot dot-todo" aria-hidden="true"></span>
+            <h2 class="column-title">To-do</h2>
+          </div>
+          <span class="column-count" id="column-count-todo">0</span>
+        </header>
+        <ul class="column-list" id="column-todo" data-status="todo" aria-label="To-do 任務清單"></ul>
+      </div>
+
+      <div class="board-column" data-status="process">
+        <header class="column-header">
+          <div class="column-title-group">
+            <span class="status-dot dot-process" aria-hidden="true"></span>
+            <h2 class="column-title">process</h2>
+          </div>
+          <span class="column-count" id="column-count-process">0</span>
+        </header>
+        <ul class="column-list" id="column-process" data-status="process" aria-label="process 任務清單"></ul>
+      </div>
+
+      <div class="board-column" data-status="done">
+        <header class="column-header">
+          <div class="column-title-group">
+            <span class="status-dot dot-done" aria-hidden="true"></span>
+            <h2 class="column-title">done</h2>
+          </div>
+          <span class="column-count" id="column-count-done">0</span>
+        </header>
+        <ul class="column-list" id="column-done" data-status="done" aria-label="done 任務清單"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="summary-text" id="summary-text">待處理 0 項・進行中 0 項・已完成 0 項</span>
+      <button type="button" class="clear-btn" id="clear-completed-btn" hidden>
+        清除已完成
+      </button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
